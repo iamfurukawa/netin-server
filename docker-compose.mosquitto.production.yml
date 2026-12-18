@@ -8,17 +8,18 @@ services:
       traefik.http.routers.netin-mosquitto.rule: Host(`glados-mqtt.13997906387.xyz`)
       traefik.http.routers.netin-mosquitto.entrypoints: web
       traefik.http.services.netin-mosquitto.loadbalancer.server.port: "9001"
+      traefik.docker.network: netin-network
     volumes:
       - ./infra/mosquitto/mosquitto.production.conf:/mosquitto/config/mosquitto.conf:ro
       - mosquitto-data:/mosquitto/data
       - mosquitto-log:/mosquitto/log
     networks:
-      - nginxnet
+      - netin-network
 
 volumes:
   mosquitto-data:
   mosquitto-log:
 
 networks:
-  nginxnet:
+  netin-network:
     external: true
