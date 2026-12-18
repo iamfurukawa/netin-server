@@ -5,6 +5,11 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.netin-server.rule: Host(`glados-server.13997906387.xyz`)
+      traefik.http.routers.netin-server.entrypoints: web
+      traefik.http.services.netin-server.loadbalancer.server.port: "3000"
     env_file:
       - .env.production
     environment:
