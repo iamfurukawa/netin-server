@@ -4,7 +4,6 @@ services:
     container_name: netin-mosquitto
     restart: unless-stopped
     labels:
-      # Roteamento pelo Traefik (acesso público via Cloudflare Tunnel)
       traefik.enable: "true"
       traefik.http.routers.netin-mosquitto.rule: Host(`glados-mqtt.13997906387.xyz`)
       traefik.http.routers.netin-mosquitto.entrypoints: web

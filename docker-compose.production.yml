@@ -6,7 +6,6 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     labels:
-      # Roteamento pelo Traefik (acesso público via Cloudflare Tunnel)
       traefik.enable: "true"
       traefik.http.routers.netin-server.rule: Host(`glados-server.13997906387.xyz`)
       traefik.http.routers.netin-server.entrypoints: web
