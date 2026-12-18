@@ -3,6 +3,12 @@ services:
     image: eclipse-mosquitto:2
     container_name: netin-mosquitto
     restart: unless-stopped
+    labels:
+      # Roteamento pelo Traefik (acesso público via Cloudflare Tunnel)
+      traefik.enable: "true"
+      traefik.http.routers.netin-mosquitto.rule: Host(`glados-mqtt.13997906387.xyz`)
+      traefik.http.routers.netin-mosquitto.entrypoints: web
+      traefik.http.services.netin-mosquitto.loadbalancer.server.port: "9001"
     volumes:
       - ./infra/mosquitto/mosquitto.production.conf:/mosquitto/config/mosquitto.conf:ro
       - mosquitto-data:/mosquitto/data
