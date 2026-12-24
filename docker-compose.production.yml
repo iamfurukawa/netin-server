@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     labels:
       traefik.enable: "true"
-      traefik.http.routers.netin-server.rule: Host(`glados-server.13997906387.xyz`)
+      traefik.http.routers.netin-server.rule: Host(`glados-server.iamfurukawa.app`)
       traefik.http.routers.netin-server.entrypoints: web
       traefik.http.services.netin-server.loadbalancer.server.port: "3000"
       traefik.docker.network: netin-network
