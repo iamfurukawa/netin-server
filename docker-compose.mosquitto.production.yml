@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     labels:
       traefik.enable: "true"
-      traefik.http.routers.netin-mosquitto.rule: Host(`glados-mqtt.13997906387.xyz`)
+      traefik.http.routers.netin-mosquitto.rule: Host(`glados-mqtt.iamfurukawa.app`)
       traefik.http.routers.netin-mosquitto.entrypoints: web
       traefik.http.services.netin-mosquitto.loadbalancer.server.port: "9001"
       traefik.docker.network: netin-network
